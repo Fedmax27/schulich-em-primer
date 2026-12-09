@@ -2,6 +2,8 @@
 
 What we're drawing on to write the primer, where to find it, and what each source lets us reuse. Collected and checked on 3 December 2026. The reuse notes are a working summary, not legal advice.
 
+The seven openly licensed PDFs are also stored in [`resources/`](resources). [`resources/README.md`](resources/README.md) lists every PDF in the team's library and where to get each one.
+
 **Reuse key**
 
 - **Adapt**: open licence that allows adapting with credit.
@@ -26,7 +28,7 @@ Any page that adapts non-commercial share-alike (NC-SA) material has to carry th
 
 | Resource | What it is | Reuse |
 |---|---|---|
-| [Core competencies for emergency medicine clerkships: results of a Canadian consensus initiative (CJEM 2013)](https://doi.org/10.2310/8000.2012.120686) | Penciner et al. A modified Delphi with thirty experts from nine Canadian medical schools, including ratings of which presenting problems clerks must learn. Used to choose our 39 presentations. | Cite only |
+| [Core competencies for emergency medicine clerkships: results of a Canadian consensus initiative (CJEM 2013)](https://doi.org/10.2310/8000.2012.120686) | Penciner et al. A modified Delphi with thirty experts from nine Canadian medical schools, including ratings of which presenting problems clerks must learn. Used to choose our presentations (39 in the first plan, 30 now). | Cite only |
 | [Creation and implementation of the Ottawa Handbook of Emergency Medicine (CMEJ 2021)](https://doi.org/10.36834/cmej.71393) | Endres, Anjum and Syed on how the Ottawa Handbook was written, peer reviewed and rolled out. | Share as-is (CC BY-NC-ND 4.0) |
 | [A student-led clerkship primer: a near-peer orientation to clerkship (CMEJ 2024)](https://doi.org/10.36834/cmej.76866) | Zhao et al. A USask orientation run by senior clerks, rated 4.62/5 by incoming clerks. Evidence that student-led primers work, and a pre/post survey design for a pilot. | Share as-is (CC BY-NC-ND 4.0) |
 | [Implementation and evaluation of a novel orientation manual for the emergency medicine clerkship and elective rotation (CMEJ 2025)](https://doi.org/10.36834/cmej.79508) | Terry, Feldman-Kiss and McInnes. A 28-page, phone-friendly orientation manual at Kelowna General, with evaluation. The closest model for a sites section and for the website. | Share as-is (CC BY-NC-ND 4.0) |
@@ -158,5 +160,5 @@ The 22 TREKK bottom lines we're working from: acute otitis media, anaphylaxis, a
 
 ## Still to find
 
-- **Saskatchewan EM Primer.** There is no public copy; USask keeps its EM rotation documents on its internal learning platform. The closest public material is the USask syllabus section and the 2024 CMEJ primer paper above.
+- **Saskatchewan EM Primer.** There is no public copy; USask keeps its EM rotation documents on its internal learning platform. Max has a copy (revised May 2026), so the team can read it, but it stays out of this public repo. The closest public material is the USask syllabus section and the 2024 CMEJ primer paper above.
 - **EM Basic Pocket Guide.** No longer on embasic.org, and only unofficial re-uploads exist.

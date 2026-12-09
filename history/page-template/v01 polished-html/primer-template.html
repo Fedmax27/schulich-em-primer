@@ -1,0 +1,578 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px;font-family:system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Schulich EM Primer Template</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: one presentation = one handbook sheet. Header, a "first 10 minutes" strip, then a two-column
+   grid of short blocks that stacks to one column on phones and prints on Letter. */
+:root {
+  --bg: #f3f6f7;
+  --paper: #ffffff;
+  --ink: #142029;
+  --muted: #5a6873;
+  --rule: #dce3e7;
+  --soft: #f0f4f5;
+  --accent: #0b6a66;
+  --accent-soft: #e4f1f0;
+  --danger: #b3261e;
+  --danger-soft: #fcecea;
+  --go: #1b7543;
+  --go-soft: #e7f4ec;
+  --warn: #935400;
+  --warn-soft: #fcf1df;
+  --ph: #8794a0;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1317; --paper: #141c21; --ink: #e5ecf0; --muted: #9babb5; --rule: #26323a; --soft: #19232a;
+    --accent: #45b8af; --accent-soft: #11302e; --danger: #ff8f80; --danger-soft: #3a1916;
+    --go: #6fd29b; --go-soft: #13301f; --warn: #f1b45c; --warn-soft: #33250e; --ph: #6f7e88;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1317; --paper: #141c21; --ink: #e5ecf0; --muted: #9babb5; --rule: #26323a; --soft: #19232a;
+  --accent: #45b8af; --accent-soft: #11302e; --danger: #ff8f80; --danger-soft: #3a1916;
+  --go: #6fd29b; --go-soft: #13301f; --warn: #f1b45c; --warn-soft: #33250e; --ph: #6f7e88;
+  color-scheme: dark;
+}
+
+@page { size: Letter; margin: 8mm 11mm; }
+
+html { font-size: 15px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.5; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+.wrap {
+  max-width: 900px; margin: 0 auto;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* ---- top bar: project name + view switcher ---- */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-family: var(--font-head); font-weight: 600; font-size: 1rem; letter-spacing: 0.01em; }
+.brand span { color: var(--muted); font-weight: 500; }
+.tabs { display: inline-flex; background: var(--soft); border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; }
+.tabs button {
+  font: 600 0.85rem var(--font-body); color: var(--muted); background: transparent; border: 0;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+/* ---- the sheet ---- */
+.panel { display: none; }
+.panel.is-active { display: block; }
+.sheet {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 28px 32px 22px; display: flex; flex-direction: column; gap: 20px;
+}
+
+.guide {
+  background: var(--soft); border: 1px dashed var(--rule); border-radius: var(--radius);
+  padding: 10px 14px; font-size: 0.87rem; color: var(--muted);
+}
+.guide b { color: var(--ink); }
+
+.head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+.eyebrow { font-family: var(--font-head); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-head); font-weight: 700; font-size: 2.35rem; line-height: 1.05; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.chip.triage { border-color: var(--accent); color: var(--accent); }
+.chip.sample { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 4px 0 0; font-size: 0.82rem; }
+.meta div { display: flex; gap: 6px; align-items: baseline; }
+.meta dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 0; }
+
+/* section label: small caps with a hairline that runs to the edge */
+h2 {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 8px;
+  font-family: var(--font-head); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+}
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+h2 .limit { order: 2; font-family: var(--font-body); font-size: 0.68rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ph); }
+h3 { margin: 0 0 4px; font-family: var(--font-head); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.02em; }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; }
+.two > * { min-width: 0; }
+
+/* first 10 minutes: the only tinted strip near the top */
+.first10 { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px 14px; }
+.first10 h2 { color: var(--accent); }
+.first10 h2::after { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 0.9rem; line-height: 1.4; }
+.steps li::before {
+  content: counter(step); width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--paper);
+  font: 700 0.75rem/22px var(--font-head); text-align: center;
+}
+
+/* tables */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.4; }
+th { text-align: left; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; width: 30%; }
+.dx thead th { background: var(--danger-soft); color: var(--danger); border-bottom: 0; }
+.dx thead th:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.dx thead th:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.mx tr.all td { background: var(--soft); }
+
+/* common causes: four quiet columns */
+.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; }
+.groups p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.groups h3 { color: var(--ink); }
+
+/* labelled one-liners */
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; line-height: 1.4; }
+.lines li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+.lines b { font-family: var(--font-head); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; color: var(--accent); padding-top: 1px; }
+.lines li.watch b { color: var(--danger); }
+
+/* decision rules */
+.rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rules li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--radius); font-size: 0.88rem; }
+.rules a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rules a::after { content: " \2197"; font-size: 0.75em; }
+.rules span { color: var(--muted); text-align: right; font-size: 0.83rem; }
+
+/* disposition */
+.dispo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.dispo > div { border-radius: var(--radius); padding: 10px 14px 12px; }
+.dispo .home { background: var(--go-soft); }
+.dispo .admit { background: var(--warn-soft); }
+.dispo .home h3 { color: var(--go); }
+.dispo .admit h3 { color: var(--warn); }
+.dispo ul { margin: 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.45; display: flex; flex-direction: column; gap: 3px; }
+
+/* present it */
+.present dl { margin: 0; display: grid; grid-template-columns: 78px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 0.88rem; line-height: 1.4; }
+.present dt, .present dd { padding: 6px 10px; border-bottom: 1px solid var(--rule); margin: 0; }
+.present dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--soft); padding-top: 8px; }
+.present dt:nth-last-of-type(1), .present dd:last-of-type { border-bottom: 0; }
+.tip { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+/* at our sites: visibly unfinished, to be filled by the Schulich team */
+.local ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.local li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.local b { font-weight: 600; }
+.fill { color: var(--ph); border: 1px dashed var(--rule); border-radius: 4px; padding: 1px 7px; font-style: italic; }
+
+.ph { color: var(--ph); font-style: italic; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.foot .reads { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.foot .reads strong { color: var(--ink); font-weight: 600; }
+.foot .ver { font-variant-numeric: tabular-nums; }
+
+/* ---- phone ---- */
+@media (max-width: 720px) {
+  .two, .dispo { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet { padding: 20px 16px 16px; border-radius: 8px; }
+  h1 { font-size: 2rem; }
+}
+@media (max-width: 400px) {
+  .groups { grid-template-columns: minmax(0, 1fr); }
+  .rules li { flex-direction: column; gap: 2px; }
+  .rules span { text-align: left; }
+}
+
+/* ---- print: both pages, one per sheet ---- */
+@media print {
+  html { font-size: 9.4px; }
+  h1 { font-size: 2.1rem; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .top, .guide { display: none; }
+  .wrap { max-width: none; padding: 0; gap: 0; }
+  .panel { display: block !important; }
+  .panel + .panel { break-before: page; }
+  .sheet { border: 0; border-radius: 0; padding: 0; gap: 7px; }
+  .head { padding-bottom: 8px; gap: 3px; }
+  h2 { margin-bottom: 4px; }
+  .first10 { padding: 8px 12px 10px; }
+  th, td { padding: 3px 8px; }
+  .two { gap: 9px 24px; }
+  .lines, .local ul { gap: 2px; }
+  .rules { gap: 3px; }
+  .rules li { padding: 3px 8px; }
+  .dispo > div { padding: 6px 10px 8px; }
+  .present dt, .present dd { padding: 3px 8px; }
+  .present dl { grid-template-columns: 58px minmax(0, 1fr) 58px minmax(0, 1fr); }
+  .present dd:last-of-type { grid-column: span 3; }
+  .present dt:nth-last-of-type(1) { border-bottom: 0; }
+  .tip { display: none; }
+  .foot { padding-top: 6px; }
+  section, tr, .dispo > div, .present dl { break-inside: avoid; }
+  a { text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Schulich EM Clerkship Primer <span>&middot; page template, student draft</span></div>
+    <div class="tabs" role="tablist" aria-label="Choose a page">
+      <button role="tab" id="tab-chest-pain" data-view="chest-pain" aria-controls="chest-pain" aria-selected="true">Chest pain example</button>
+      <button role="tab" id="tab-template" data-view="template" aria-controls="template" aria-selected="false" tabindex="-1">Blank template</button>
+    </div>
+  </div>
+
+  <!-- ===================================================== EXAMPLE: CHEST PAIN -->
+  <article class="panel is-active" id="chest-pain" role="tabpanel" aria-labelledby="tab-chest-pain">
+    <div class="sheet">
+      <header class="head">
+        <div class="eyebrow">Cardiorespiratory</div>
+        <h1>Chest Pain</h1>
+        <div class="chips">
+          <span class="chip triage">Triage: CTAS 2 with cardiac features</span>
+          <span class="chip sample">Sample content, not reviewed</span>
+        </div>
+        <dl class="meta">
+          <div><dt>Written by</dt><dd class="ph">[Student, Meds 2029]</dd></div>
+          <div><dt>Reviewed by</dt><dd class="ph">[Faculty reviewer]</dd></div>
+          <div><dt>Last reviewed</dt><dd class="ph">[Month 2027]</dd></div>
+        </dl>
+      </header>
+
+      <section class="first10">
+        <h2>First 10 minutes</h2>
+        <ol class="steps">
+          <li><span>Get an ECG within 10 minutes of arrival and show it to your staff.</span></li>
+          <li><span>Monitor, IV, full vitals; oxygen only if SpO<sub>2</sub> is below 90%. Check BP in both arms if the pain goes to the back.</span></li>
+          <li><span>Get your staff now for low BP, low SpO<sub>2</sub>, ST elevation or a new murmur.</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Can't miss</h2>
+        <div class="tbl-wrap">
+          <table class="dx">
+            <thead><tr><th>Diagnosis</th><th>Think of it when</th></tr></thead>
+            <tbody>
+              <tr><td>Acute coronary syndrome</td><td>Pressure on exertion, sweating, risk factors. A normal first ECG does not rule it out.</td></tr>
+              <tr><td>Pulmonary embolism</td><td>Pleuritic pain, short of breath, tachycardic; recent surgery, cancer or a swollen leg.</td></tr>
+              <tr><td>Aortic dissection</td><td>Sudden tearing pain to the back, BP difference between arms, new neuro deficit.</td></tr>
+              <tr><td>Tension pneumothorax</td><td>Low BP, absent breath sounds on one side, trauma or positive-pressure ventilation.</td></tr>
+              <tr><td>Cardiac tamponade</td><td>Low BP, raised JVP, quiet heart sounds; cancer or recent cardiac surgery.</td></tr>
+              <tr><td>Esophageal rupture</td><td>Pain after forceful vomiting, crackling under the skin of the neck or chest.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Common causes</h2>
+        <div class="groups">
+          <div><h3>Cardiac</h3><p>Pericarditis &middot; Myocarditis &middot; Stable angina</p></div>
+          <div><h3>Lung</h3><p>Pneumonia &middot; Simple pneumothorax &middot; Pleural effusion</p></div>
+          <div><h3>GI</h3><p>Reflux &middot; Esophageal spasm &middot; Biliary colic &middot; Pancreatitis</p></div>
+          <div><h3>Chest wall and other</h3><p>Costochondritis &middot; Rib injury &middot; Shingles &middot; Panic (only after the rest)</p></div>
+        </div>
+      </section>
+
+      <div class="two">
+        <section>
+          <h2>History</h2>
+          <ul class="lines">
+            <li><b>Pain</b><span>Sudden or gradual, character, radiation, exertional or pleuritic.</span></li>
+            <li><b>With it</b><span>Short of breath, sweating, syncope, nausea.</span></li>
+            <li><b>Risks</b><span>Cardiac risk factors, clot risk factors, cocaine.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Exam</h2>
+          <ul class="lines">
+            <li><b>Vitals</b><span>BP in both arms, HR, SpO<sub>2</sub>, temperature.</span></li>
+            <li><b>Heart</b><span>New murmur, rub, muffled sounds, raised JVP.</span></li>
+            <li><b>Lungs</b><span>Equal breath sounds? Crackles?</span></li>
+            <li class="watch"><b>Watch out</b><span>Chest wall tenderness does not rule out ACS.</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="two">
+        <section>
+          <h2>Investigations</h2>
+          <ul class="lines">
+            <li><b>Bedside</b><span>ECG, repeated when the pain changes. POCUS for effusion, RV strain, pneumothorax.</span></li>
+            <li><b>Labs</b><span>High-sensitivity troponin, repeated per local protocol. CBC, lytes, creatinine. D-dimer only if PE risk is low.</span></li>
+            <li><b>Imaging</b><span>Chest X-ray for everyone. CT pulmonary angiogram if PE is likely; CT aorta if dissection is suspected.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Decision rules</h2>
+          <ul class="rules">
+            <li><a href="https://www.mdcalc.com/calc/1752/heart-score-major-cardiac-events">HEART score</a><span>Who can go home after an ACS workup</span></li>
+            <li><a href="https://www.mdcalc.com/calc/347/perc-rule-pulmonary-embolism">PERC rule</a><span>Skip PE testing when risk is low</span></li>
+            <li><a href="https://www.mdcalc.com/calc/115/wells-criteria-pulmonary-embolism">Wells (PE)</a><span>Pre-test probability of PE</span></li>
+            <li><a href="https://www.mdcalc.com/calc/4060/aortic-dissection-detection-risk-score-add-rs">ADD-RS</a><span>Risk of aortic dissection</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section>
+        <h2>Management</h2>
+        <div class="tbl-wrap">
+          <table class="mx">
+            <thead><tr><th>If</th><th>First steps in the ED</th></tr></thead>
+            <tbody>
+              <tr><td>STEMI</td><td>ASA chewed, activate the STEMI pathway, call cardiology.</td></tr>
+              <tr><td>NSTEMI or unstable angina</td><td>ASA, anticoagulation, cardiology consult. Nitro for ongoing pain unless BP is low or RV infarct.</td></tr>
+              <tr><td>Pulmonary embolism</td><td>Anticoagulate. If unstable, discuss thrombolysis with your staff.</td></tr>
+              <tr><td>Aortic dissection</td><td>Urgent CT and vascular surgery. Bring heart rate down first, then BP. No anticoagulants.</td></tr>
+              <tr><td>Tension pneumothorax</td><td>Needle decompression, then chest tube.</td></tr>
+              <tr><td>Tamponade</td><td>Pericardiocentesis; fluids while it is arranged.</td></tr>
+              <tr><td>Esophageal rupture</td><td>Nothing by mouth, broad-spectrum antibiotics, thoracic surgery.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Disposition</h2>
+        <div class="dispo">
+          <div class="home">
+            <h3>Home with follow-up if</h3>
+            <ul>
+              <li>HEART score 0&ndash;3 and serial troponins negative</li>
+              <li>Normal ECG and the pain has settled</li>
+              <li>Clear follow-up with a family doctor or chest pain clinic</li>
+            </ul>
+          </div>
+          <div class="admit">
+            <h3>Consult or admit if</h3>
+            <ul>
+              <li>STEMI, NSTEMI or a rising troponin</li>
+              <li>PE with RV strain, hypoxia or low BP; any dissection</li>
+              <li>HEART score 4 or more, or ongoing pain: discuss with your staff</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="two">
+        <section class="present">
+          <h2>Present it to your staff</h2>
+          <dl>
+            <dt>Who</dt><dd>58-year-old man; smoker, type 2 diabetes</dd>
+            <dt>Story</dt><dd>2 hours of central pressure radiating to the left arm, sweating</dd>
+            <dt>Findings</dt><dd>BP 142/88 both arms, HR 96, SpO<sub>2</sub> 97%. ECG: ST elevation in II, III, aVF</dd>
+            <dt>I think</dt><dd>Inferior STEMI</dd>
+            <dt>I'd like to</dt><dd>Activate the STEMI pathway, give ASA, get right-sided leads before any nitro</dd>
+          </dl>
+          <p class="tip">Say it in under 30 seconds, then hand over the ECG.</p>
+        </section>
+        <section class="local">
+          <h2>At our sites</h2>
+          <ul>
+            <li><b>STEMI</b><span class="fill">who to call at each site</span></li>
+            <li><b>Troponin</b><span class="fill">local high-sensitivity timing</span></li>
+            <li><b>POCUS</b><span class="fill">where the machine is, who can scan</span></li>
+            <li><b>Follow-up</b><span class="fill">how to book chest pain clinic</span></li>
+          </ul>
+          <p class="tip">Filled in by the Schulich team for each ED.</p>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <div class="reads"><strong>Further reading</strong>
+          <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a>
+          <a href="https://canadiem.org/crackcast/">CRACKCast: Rosen's chest pain chapter</a>
+          <a href="https://emergencymedicinecases.com/">EM Cases</a>
+        </div>
+        <div class="ver">Chest Pain &middot; v0.1 sample</div>
+      </footer>
+    </div>
+  </article>
+
+  <!-- ===================================================== BLANK TEMPLATE -->
+  <article class="panel" id="template" role="tabpanel" aria-labelledby="tab-template">
+    <div class="sheet">
+      <div class="guide"><b>How to use this template.</b> Replace each bracket with your text, then delete the grey guidance. Keep the page to one printed page. Write in your own words and list your sources at the bottom.</div>
+
+      <header class="head">
+        <div class="eyebrow ph">[Body system]</div>
+        <h1 class="ph">[Presentation name]</h1>
+        <div class="chips">
+          <span class="chip triage">Triage: <span class="ph">[CTAS level and modifier]</span></span>
+        </div>
+        <dl class="meta">
+          <div><dt>Written by</dt><dd class="ph">[Name, class year]</dd></div>
+          <div><dt>Reviewed by</dt><dd class="ph">[Faculty reviewer]</dd></div>
+          <div><dt>Last reviewed</dt><dd class="ph">[Month YYYY]</dd></div>
+        </dl>
+      </header>
+
+      <section class="first10">
+        <h2>First 10 minutes <span class="limit">3 actions, each starting with a verb</span></h2>
+        <ol class="steps">
+          <li class="ph"><span>[The first test or action, with its time target]</span></li>
+          <li class="ph"><span>[Monitoring, access, vitals, oxygen target, and any special check]</span></li>
+          <li class="ph"><span>[The findings that mean: get your staff now]</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Can't miss <span class="limit">4&ndash;6 rows</span></h2>
+        <div class="tbl-wrap">
+          <table class="dx">
+            <thead><tr><th>Diagnosis</th><th>Think of it when</th></tr></thead>
+            <tbody>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[The one or two clues that should make a clerk think of it]</td></tr>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[Clue]</td></tr>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[Clue]</td></tr>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[Clue]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Common causes <span class="limit">names only, 3&ndash;5 per group</span></h2>
+        <div class="groups">
+          <div><h3 class="ph">[System]</h3><p class="ph">[Diagnosis &middot; Diagnosis &middot; Diagnosis]</p></div>
+          <div><h3 class="ph">[System]</h3><p class="ph">[Diagnosis &middot; Diagnosis &middot; Diagnosis]</p></div>
+          <div><h3 class="ph">[System]</h3><p class="ph">[Diagnosis &middot; Diagnosis &middot; Diagnosis]</p></div>
+          <div><h3 class="ph">[Other]</h3><p class="ph">[Diagnosis &middot; Diagnosis &middot; Diagnosis]</p></div>
+        </div>
+      </section>
+
+      <div class="two">
+        <section>
+          <h2>History <span class="limit">3 lines</span></h2>
+          <ul class="lines">
+            <li><b>Main symptom</b><span class="ph">[The features that separate the causes]</span></li>
+            <li><b>With it</b><span class="ph">[Associated symptoms that change management]</span></li>
+            <li><b>Risks</b><span class="ph">[Risk factors and red-flag history]</span></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Exam <span class="limit">3&ndash;4 lines</span></h2>
+          <ul class="lines">
+            <li><b>Vitals</b><span class="ph">[Which vitals, and any special way to take them]</span></li>
+            <li><b class="ph">[System]</b><span class="ph">[Findings that change management]</span></li>
+            <li><b class="ph">[System]</b><span class="ph">[Findings that change management]</span></li>
+            <li class="watch"><b>Watch out</b><span class="ph">[One common trap on exam]</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="two">
+        <section>
+          <h2>Investigations <span class="limit">test + when, under 15 words each</span></h2>
+          <ul class="lines">
+            <li><b>Bedside</b><span class="ph">[ECG, POCUS, glucose, urine]</span></li>
+            <li><b>Labs</b><span class="ph">[Which labs, and when to add the less routine ones]</span></li>
+            <li><b>Imaging</b><span class="ph">[First imaging, and what to escalate to]</span></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Decision rules <span class="limit">link the calculator</span></h2>
+          <ul class="rules">
+            <li><span class="ph" style="text-align:left">[Rule name, linked to MDCalc or OHRI]</span><span>[What it decides]</span></li>
+            <li><span class="ph" style="text-align:left">[Rule name]</span><span>[What it decides]</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section>
+        <h2>Management <span class="limit">one row per can't-miss diagnosis, 15 words max</span></h2>
+        <div class="tbl-wrap">
+          <table class="mx">
+            <thead><tr><th>If</th><th>First steps in the ED</th></tr></thead>
+            <tbody>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[First steps and who to call]</td></tr>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[First steps and who to call]</td></tr>
+              <tr><td class="ph">[Diagnosis]</td><td class="ph">[First steps and who to call]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Disposition <span class="limit">2&ndash;3 criteria each</span></h2>
+        <div class="dispo">
+          <div class="home">
+            <h3>Home with follow-up if</h3>
+            <ul><li class="ph">[Criterion]</li><li class="ph">[Criterion]</li><li class="ph">[Follow-up plan]</li></ul>
+          </div>
+          <div class="admit">
+            <h3>Consult or admit if</h3>
+            <ul><li class="ph">[Criterion]</li><li class="ph">[Criterion]</li><li class="ph">[When to discuss with staff]</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="two">
+        <section class="present">
+          <h2>Present it to your staff</h2>
+          <dl>
+            <dt>Who</dt><dd class="ph">[Age, sex, key history]</dd>
+            <dt>Story</dt><dd class="ph">[Main symptom, timing, key features]</dd>
+            <dt>Findings</dt><dd class="ph">[Vitals, exam, first results]</dd>
+            <dt>I think</dt><dd class="ph">[Most likely and most dangerous diagnosis]</dd>
+            <dt>I'd like to</dt><dd class="ph">[Your plan, as a suggestion]</dd>
+          </dl>
+          <p class="tip">A model case a clerk could say in 30 seconds.</p>
+        </section>
+        <section class="local">
+          <h2>At our sites</h2>
+          <ul>
+            <li><b class="ph">[Workflow]</b><span class="fill">who to call, by site</span></li>
+            <li><b class="ph">[Workflow]</b><span class="fill">order set or local protocol</span></li>
+            <li><b class="ph">[Workflow]</b><span class="fill">where equipment lives</span></li>
+          </ul>
+          <p class="tip">Local details that no textbook has.</p>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <div class="reads"><strong>Further reading</strong><span class="ph">[2&ndash;3 sources, most useful first]</span></div>
+        <div class="ver ph">[Presentation] &middot; v[0.0]</div>
+      </footer>
+    </div>
+  </article>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var views = panels.map(function (p) { return p.id; });
+  function show(view) {
+    if (views.indexOf(view) === -1) view = 'chest-pain';
+    panels.forEach(function (p) { p.classList.toggle('is-active', p.id === view); });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-view') === view;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      var v = t.getAttribute('data-view');
+      if (location.hash !== '#' + v) { location.hash = v; } else { show(v); }
+    });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); next.click();
+    });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body></html>

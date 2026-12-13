@@ -8,7 +8,7 @@ This repo holds a student-led emergency medicine (EM) primer for third-year cler
 - **Who:** two clerks. Max is the digital lead and owns this repo; Noor is the content lead. A faculty reviewer hasn't been found yet.
 - **Models:** the proposal names the Saskatchewan EM Primer as its model. For how dense a page should be, Max's benchmark is the Ottawa Handbook, with one rule: "DON'T COPY IT, the goal is to make it better."
 - **Must cover:** three documents arrived on 9 Dec 2026: Western's EM clerkship objectives, a checklist of 20 decision rules, and a list of 10 clerk-advice topics. The index maps every item in them to a section of the primer.
-- **Status on 9 Dec 2026:** planning and design are done: a draft proposal, a resource library, page template v13, a sample chest pain page, and index v2 with 30 presentations. No real pages are written yet.
+- **Status on 9 Dec 2026:** planning and design are done: a draft proposal, a resource library, page template v13 (v14 since 13 Dec), a sample chest pain page, and index v2 with 30 presentations. No real pages are written yet.
 
 ## Read in this order
 
@@ -50,8 +50,9 @@ history/        earlier template and index versions
 5. **No Schulich or Western logos or branding** on primer pages. The proposal says branding would need approval from Schulich Communications.
 6. **Keep the look:**
    - soft, boxed and minimal
-   - one colour family (plum to lavender), with berry used only for emergent causes
-   - Roboto Slab and Open Sans
+   - one colour family (plum to lavender), with berry used only for emergent causes and their warnings
+   - one font, Open Sans, with bold only for headings (v14; Max found v13's Roboto Slab and scattered bold "very stylish but extreme")
+   - plain punctuation and one fact per line, with a colour-coded box for each step
    - one Letter page per presentation
    - no web-style flourishes (pills, uppercase spaced-out labels, numbered circles, dark mode) and no letterhead-style solid bars
 

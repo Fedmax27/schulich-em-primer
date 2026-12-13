@@ -9,7 +9,7 @@ SOFFICE="${SOFFICE:-$(command -v soffice || echo /Applications/LibreOffice.app/C
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-python3 tools/build_v13.py drafts "$TMP/noto"    # page template + 2.1 chest pain example
+python3 tools/build_v14.py drafts "$TMP/noto"    # page template + 2.1 chest pain example
 python3 tools/build_plan.py drafts "$TMP/noto"   # cardinal presentations plan
 
 # A throwaway LibreOffice profile, so this works even while LibreOffice is open.

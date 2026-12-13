@@ -6,39 +6,40 @@ Each presentation gets **one US Letter page** that reads top to bottom, in the o
 
 | Part | What goes in it | Rules (examples from 2.1 Chest pain) |
 |---|---|---|
-| Header tab | Section number and name, page title | Number it as the index does: "2.1 · Cardiorespiratory · Chest Pain" |
-| Meta line | CTAS level and modifier · Written by · Reviewed by · Updated | Leave "Reviewed by [faculty reviewer]" in place until someone actually reviews the page |
-| **The bottom line** | One sentence | The dangers to rule out, and the tool that decides disposition. "It's ACS, PE or dissection until proven otherwise; the HEART score decides who goes home." |
-| **1 First 10 minutes** | Three actions on one line | The first test and its time target · monitoring and access · the findings that mean "get your staff now", in bold |
-| **2 History** | 4–5 short lines | Open with the question that splits the causes, in bold ("Exertional or pleuritic?"). Then onset and timing, associated symptoms, risk factors, red flags |
-| **3 Exam** | 4–5 short lines | The key finding first, in bold ("BP in both arms"), then findings by system. End with one "Watch out" exam trap |
-| **4 Differential** | A table of 3–5 groups | Group the causes by system, location, mechanism or age, whichever suits the topic. Emergent causes go in **berry bold** with a grey clue in brackets; the rest are plain, separated by " · " |
-| **5 Tests** | Two columns | The first test and when to repeat it; labs; imaging and what to escalate to; bedside tests (POCUS, urine). End with a Rules line naming the decision rules, with links |
-| **6 Management of emergent causes** | One row per emergent diagnosis, under a berry header | Specific first steps: drugs, targets, procedures, who to call. Then a "Watch out" line for the trap that changes management, and the local pathway |
-| **7 Disposition** | Three tiles, set by a score or rule | Low, moderate and high, with what to do for each. Then an "Always admit or consult" line and the local follow-up clinic |
-| Footer | Primer name · number and title · status · More: 2–3 sources | The status stays "not reviewed" until a faculty member signs off |
+| Header tab | Section number, page title | Number it as the index does: "2.1", "Chest Pain" |
+| Meta lines | Section and CTAS level, then who wrote, reviewed and updated it | Leave "reviewed by [faculty reviewer]" in place until someone actually reviews the page |
+| **The bottom line** | One or two short sentences | The dangers to rule out, and the tool that decides disposition. "Think of ACS, PE and aortic dissection first. The HEART score decides who can go home." |
+| **1 First 10 minutes** | Three bullets | The first test and its time target, monitoring and access, and "Get your staff now for..." |
+| **2 History** | 4 short bullets | Open with the question that splits the causes ("Is the pain exertional or pleuritic?"). Then what points to an emergent cause, associated symptoms, risk factors |
+| **3 Exam** | 3–4 short bullets | The key finding first ("BP in both arms and all pulses"), then findings that change management. End with one "Watch out:" exam trap |
+| **4 Differential** | A table of 3–5 groups | Group the causes by system, location, mechanism or age, whichever suits the topic. Can't-miss causes go in the red middle column as "Cause: its clue", one per line. Other causes go on the right, comma-separated |
+| **5 Tests** | Two columns of bullets | The first test and when to repeat it, labs, bedside tests (POCUS, urine), imaging and what to escalate to. Link each decision rule in the line that uses it. End with "At our sites:" |
+| **6 Management of the can't-miss causes** | One row per can't-miss cause, in a berry box | First steps in short sentences: drugs, targets, procedures, who to call. Then a "Watch out:" line for the trap that changes management, and the local pathway |
+| **7 Disposition** | Three tiles, set by a score or rule | Low, moderate and high, with what to do for each. Then an "Always admit:" line and the local follow-up clinic |
+| Footer | Primer name, number and title, status, more reading | The status stays "not reviewed" until a faculty member signs off |
 
 ## Writing rules
 
-These rules come from Max's feedback on 13 versions of the template ([06-design-history.md](06-design-history.md)).
+These rules come from Max's feedback on 14 versions of the template ([06-design-history.md](06-design-history.md)).
 
 **Content**
-- **As much information as the Ottawa Handbook, organized more cleanly.** In Max's words, "we need a balance of cramming and fitting the info, organization and looking clean". Cut repeated or decorative blocks, never clinical information.
+- **Easy to follow comes first.** On v13 Max said the page was "organized in a very stylish but extreme way where it's hard to even keep track of what's happening". Aim for Ottawa-level information, but if a page is crowded, cut the less useful detail (rare causes, procedure specifics, things every clerk already asks) before squeezing the layout. Cut repeated or decorative blocks first.
 - **Group the differential the way a clinician thinks.** Max is "a systems guy". Highlight emergent diagnoses inside the groups instead of putting them in a separate "can't miss" list.
 - **Follow the order of the encounter.** The page is a cheat sheet you read top to bottom during a shift.
-- **Name drugs and targets, not full doses.** That's how the sample is written ("ASA; nitro unless low BP…", "beta-blocker to HR <60, then SBP <120"). Doses can go in 11.4 Common ED medications. This is a convention taken from the sample, not a formal decision.
+- **Name drugs and targets, not full doses.** That's how the sample is written ("Nitro unless low BP, RV infarct or a PDE-5 inhibitor", "Beta-blocker to heart rate under 60, then systolic BP under 120"). Doses can go in 11.4 Common ED medications. This is a convention taken from the sample, not a formal decision.
 - **Children:** section 8 has its own pages, and 2.3, 3.3, 3.5, 5.2, 5.4 and 6.2 each also need a line for children. TREKK and EM Cases cover those topics.
 
 **Wording**
-- **Bold only the key fact in each line, and say each fact once.**
-- **Keep lines short.** Fragments are fine; put one idea on each line.
+- **One fact per line, in plain words.** Short sentences or fragments are fine. Say each fact once.
+- **Keep punctuation plain.** Commas and the odd colon after a label. No middle dots (·), semicolon chains, slashes or clues in brackets.
+- **No bold in body text.** Headings are bold; colour does the rest (berry for can't-miss and "Watch out:", purple for "At our sites:").
 
 **Local details and rules**
-- **Local details go inside the step that uses them**, written as `At our sites [placeholder]`. Never put them in a block of their own, and never fill them in with guesses.
-- **Each decision rule is written once**, in 11.1, in the checklist's order. A page only names and links its rules on the Rules line. The index says which rules belong to which page.
+- **Local details go inside the step that uses them**, written as `At our sites: [placeholder]`. Never put them in a block of their own, and never fill them in with guesses.
+- **Each decision rule is written once**, in 11.1, in the checklist's order. A page only names and links a rule, in the line where it's used ("For PE, Wells and PERC pick no test, D-dimer or CT"). The index says which rules belong to which page.
 
 **Fit**
-- **It must fit on one page.** The chest pain sample ends about 726 points down a 792-point page. Body text is 8.5 pt, because 9 pt overflowed.
+- **It must fit on one page.** The chest pain sample ends about 715 points down a 792-point page. Body text is 8.5 pt, because 9 pt overflowed.
 
 ## Check a page against the requirements
 

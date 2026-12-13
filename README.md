@@ -61,7 +61,7 @@ Every presentation fits on one Letter page. It opens with a short bottom line, t
 
 Details that differ by hospital, such as troponin timing or the STEMI pathway, sit inside the step that uses them. They stay as placeholders until we confirm them. The full guide is [docs/05-writing-a-page.md](docs/05-writing-a-page.md).
 
-The look uses one colour family (plum `#4B2E83`, purple `#6B54A6`, lavender `#F1EDF8`) plus a berry accent (`#9B2D55`) kept for emergent causes. Headings are set in Roboto Slab and body text in Open Sans; Google Docs has both.
+The look uses one colour family (plum `#4B2E83`, purple `#6B54A6`, lavender `#F1EDF8`) plus a berry accent (`#9B2D55`) kept for emergent causes. Every step sits in its own colour-coded box. Pages use one font, Open Sans, which Google Docs has, with bold only for headings.
 
 ## Writing a page
 
@@ -75,7 +75,7 @@ You need Python 3 (no extra packages) and LibreOffice for the PDF previews. From
 sh tools/build_all.sh
 ```
 
-This rewrites every Word file and PDF preview in `drafts/`. The previews are made from copies set in Noto Serif and Noto Sans, which come with LibreOffice, so they look the same on any computer. The scripts import each other (`build_v13.py` and `build_plan.py` build on the earlier `build_v*.py` files), so keep them together.
+This rewrites every Word file and PDF preview in `drafts/`. The previews are made from copies set in Noto Sans (and Noto Serif for the index), which come with LibreOffice, so they look the same on any computer. The scripts import each other (`build_v14.py` and `build_plan.py` build on the earlier `build_v*.py` files), so keep them together.
 
 If you change the index (`tools/build_plan.py`), also refresh its Markdown copy:
 

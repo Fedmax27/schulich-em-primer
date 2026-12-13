@@ -1,6 +1,6 @@
 # 2. Status and next steps
 
-Last updated 9 December 2026. This file is the handoff log: update it whenever something changes.
+Last updated 13 December 2026. This file is the handoff log: update it whenever something changes.
 
 ## What exists
 
@@ -8,8 +8,8 @@ Last updated 9 December 2026. This file is the handoff log: update it whenever s
 |---|---|---|
 | Proposal | Draft. Names, dates, sponsor and budget are still placeholders | Not in this repo (co-written, carries university logos); summarized in [01-project.md](01-project.md) |
 | Resource library | 40 PDFs (3 Dec), plus the 3 requirement documents and the Saskatchewan primer (9 Dec) | The 7 openly licensed PDFs are in `resources/`; everything else is listed in [resources/README.md](../resources/README.md) |
-| Page template | v13, settled | `drafts/Schulich EM Primer - Page Template.docx` |
-| 2.1 Chest pain | A sample written to test the layout; clinical content not reviewed | `drafts/Schulich EM Primer - 2.1 Chest Pain (example).docx` |
+| Page template | v14, the calmer look Max asked for on 13 Dec (one font, plain lines, a coloured box per step) | `drafts/Schulich EM Primer - Page Template.docx` |
+| 2.1 Chest pain | A sample written to test the layout; clinical content not reviewed. Rebuilt 13 Dec in the v14 look (`tools/build_v14.py`), with some detail cut so it reads easily | `drafts/Schulich EM Primer - 2.1 Chest Pain (example).docx` |
 | Index | v2: 11 sections and 30 presentations, with every requirement mapped | `drafts/Schulich EM Primer - Index and Cardinal Presentations.docx` and [03-index.md](03-index.md) |
 | Presentation pages | None of the 30 written yet, apart from the 2.1 sample | |
 | Sections 1, 9, 10, 11 | Topics chosen, nothing written | [03-index.md](03-index.md) |
@@ -58,6 +58,5 @@ This repo is public, so it only holds our own work and openly licensed files.
 
 ## Small known issues
 
-- The template's footer still says "page template v8", but it's v13 (see `blank()` in `tools/build_v13.py`).
 - The index's source note says the Saskatchewan primer "is not public". That's still true, but we now have a copy.
 - `build_v10.py` and the v1–v7 builders weren't kept; `build_v11.py` began as a copy of v10. Their output is in `history/`.

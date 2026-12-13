@@ -58,8 +58,9 @@ The proposal is still a template. Names, dates, the faculty sponsor, the website
 | 1 Dec | Proposal drafted |
 | 3 Dec | Resource library built: 40 PDFs in 7 folders, plus an index with reuse terms ([resources/README.md](../resources/README.md)) |
 | 3 Dec | Page template taken through 11 versions in one day, from a polished web page to a soft, boxed Google Doc |
-| 4 Dec | Template v12 (differential by system), then v13 (steps in the order you see the patient), the current version |
+| 4 Dec | Template v12 (differential by system), then v13 (steps in the order you see the patient) |
 | 4 Dec | First index: 39 presentations in 9 systems, chosen using 9 sources (`history/index/`) |
 | 4 Dec | This GitHub repo created |
 | 9 Dec | Three requirement documents arrived. Index v2 cut the list to 30 presentations so that every requirement has a home |
+| 13 Dec | Template v14: the same steps made calmer and easier to follow (one font, plain lines, a coloured box per step), the current version |
 | 9 Dec | Handoff notes added (`CLAUDE.md`, `docs/`), with the earlier versions and the openly licensed PDFs. Internal documents stay out of this public repo |

@@ -9,8 +9,8 @@ sh tools/build_all.sh
 ```
 
 This does three things:
-- builds every docx in `drafts/`, set in Roboto Slab and Open Sans for Google Docs
-- builds throwaway copies set in Noto Serif and Noto Sans
+- builds every docx in `drafts/` for Google Docs: the template and sample in Open Sans, the index in Roboto Slab and Open Sans
+- builds throwaway copies set in Noto Sans (and Noto Serif for the index)
 - converts those copies to the `(preview).pdf` files with headless LibreOffice
 
 Noto ships with LibreOffice, and Noto Sans has the same letter widths as Open Sans, so the previews look the same on any computer.
@@ -29,24 +29,26 @@ Each version imports the one before it and replaces only what changed.
 | `build_v9.py` | `set_fonts()`, which rebuilds the style sheet for a font pair; `tbl()` with vertical rules and spacing; `tcb()` cells with borders; `header_tab()`, `bottom_line()`, `steps()`, `workup()` | v9 |
 | `build_v11.py` | `bottom()`, `diff()`, `assessment()`, `dispo()`, `sites()`, and the spacing tweak in `set_fonts()`. v10 was copied into this file, so there's no `build_v10.py` | v11 |
 | `build_v12.py` | The `^^muted^^` markup, a `differential()` built from system rows, `management()` | v12 |
-| `build_v13.py` | `opener()`, `hx_exam()`, `differential()`, `tests()`, `management()`, `disposition()`, plus `chest_pain()` and `blank()` | **the current template and the 2.1 sample** |
+| `build_v13.py` | `opener()`, `hx_exam()`, `differential()`, `tests()`, `management()`, `disposition()`, plus `chest_pain()` and `blank()` | v13 (no longer run by `build_all.sh`) |
+| `build_v14.py` | The calmer v14 look: `set_font()` (one font for everything), its own `runs()` (adds `@@purple@@` for local labels, drops bold and grey markup), `header()`, `bottom_line()`, `box()`, `pair()`, `differential()`, `tests()`, `management()`, `disposition()`, plus `chest_pain()` and `blank()`. Imports only `build_v8` and `build_v9` | **the current template and the 2.1 sample** |
 | `build_plan.py` | The index data (`FRONT`, `SYSTEMS`, `BACK`, `WEST`, `COVER`, `CHECK_LEFT`/`CHECK_RIGHT`, `CHANGES`) and page text (`BOTTOM`, `GOT`, `KEPT`, `MORE`, `ORDER`, `SOURCES` and so on). Its layout methods are `contents()`, `checklist()`, `matrix()`, `rules()` and `changes()`, and it runs a `check()` before building | **the index** |
 | `export_index.py` | Writes `docs/03-index.md` from `build_plan.py`'s data | |
 
-Each builder takes two output folders: `python3 tools/build_v13.py OUT_DIR PREVIEW_DIR`. The first folder gets Roboto Slab and Open Sans; the second gets Noto.
+Each builder takes two output folders: `python3 tools/build_v14.py OUT_DIR PREVIEW_DIR`. The first folder gets the Google Docs fonts (Open Sans for v14); the second gets Noto.
 
 ## Markup inside text strings
 
+These are the v14 rules (`runs()` in `build_v14.py`). v14 has no bold or grey markup in body text: headings are bold on their own.
+
 | Write | You get |
 |---|---|
-| `**text**` | Bold. Use it only for the key fact |
-| `%%text%%` | Text in the label colour: purple, or berry in the differential and exam |
-| `^^text^^` | Muted grey, used for the clues in the differential |
-| `[[text]]` | A grey italic placeholder in brackets: `[[timing]]` becomes [timing] |
+| `%%text%%` | Berry text, for can't-miss causes and labels like `%%Watch out:%%` and `%%Always admit:%%` |
+| `@@text@@` | Purple text, for `@@At our sites:@@` |
+| `[[text]]` | A placeholder in brackets: `[[timing]]` becomes [timing]. Grey in body text; inside a label, heading or dark tile it takes that colour |
 | `{{label\|url}}` | A hyperlink |
 | `~text~` | Subscript: `SpO~2~` gives SpO₂ |
 
-Markup can be nested, as in `**%%ACS%%** ^^(exertional pressure, sweating)^^`. In `build_v13.py`, `LOCAL` is shorthand for `%%At our sites%%`.
+Markup can be nested, as in `%%[[Emergent cause]]:%% [[its clue]]`. The v8–v13 builders also had `**bold**` and `^^muted^^`.
 
 ## Palette (from `build_v8.py`)
 
@@ -65,7 +67,7 @@ Markup can be nested, as in `**%%ACS%%** ^^(exertional pressure, sweating)^^`. I
 | `GREY_ROW` | `#F5F3F8` | group labels |
 
 - **Page:** US Letter with 0.65-inch side margins, so the content is 10,368 twips (7.2 in) wide.
-- **Text sizes:** body text is 8.5 pt (`sz 17`). Setting the environment variable `BODY18` makes it 9 pt, which overflows the chest pain page.
+- **Text sizes (v14):** body text is 8.5 pt (`BODY = 17`), step headings 10 pt, the title 20 pt. 9 pt body text pushed the chest pain page onto a second page.
 
 ## The index's self-check
 
@@ -85,41 +87,44 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_v8 as V    # noqa: E402
-import build_v11 as E   # noqa: E402
-import build_v13 as D   # noqa: E402
+import build_v14 as D   # noqa: E402
+
+LEGEND = "      %%Can't-miss causes in red%%, other causes on the right"
 
 
 def headache():
-    d = D.Doc("3.1 Headache", "Schulich EM Clerkship Primer  ·  3.1 Headache  ·  draft, not reviewed  ·  More: [2–3 sources]")
-    d.header_tab("3.1", "Neurology", "Headache",
-                 "[[CTAS level]]   ·   Written by [[name]]   ·   Reviewed by [[faculty reviewer]]   ·   Updated [[month YYYY]]")
-    d.opener("[[bottom line]]", "[[first test]]   ·   [[monitoring]]   ·   call staff: **[[findings]]**")
-    d.hx_exam(["**[[the splitting question]]**", "..."], ["**[[the key finding]]**", "...", "%%Watch out%%  [[exam trap]]"])
-    d.differential("^^by [[system]];^^ **%%emergent causes in red%%** ^^with the clue that points to them^^",
-                   [("[[Group]]", "**%%[[Emergent diagnosis]]%%** ^^([[clue]])^^   ·   [[diagnosis]]")])
-    d.tests(["**[[first test]]**, [[when to repeat]]"], ["[[imaging]]", "%%Rules%%   {{Ottawa SAH Rule|https://...}}"])
-    d.management([("[[Emergent diagnosis]]", "[[first steps]]")],
-                 ["%%Watch out%%   [[trap]]", f"{D.LOCAL}   [[pathway]]"])
-    d.disposition([("[[Low]]", "[[what to do]]"), ("[[Medium]]", "[[what to do]]"), ("[[High]]", "[[what to do]]")],
-                  ["%%Always admit or consult%%   [[diagnoses]]"], by="by [[score or rule]]")
+    d = D.Doc("3.1 Headache", "Schulich EM Clerkship Primer    3.1 Headache, draft, not reviewed    More reading on [2 or 3 sources]")
+    d.header("3.1", "Headache", "Neurology, [[CTAS level]]",
+             "Written by [[name]], reviewed by [[faculty reviewer]], updated [[month YYYY]]")
+    d.bottom_line("[[The dangers to rule out first, and the rule that decides who goes home]]")
+    d.box("1   First 10 minutes", ["[[first test]]", "[[monitoring]]", "Get your staff now for [[findings]]"], fill=D.LAV_MID)
+    d.pair(("2   History", ["[[the splitting question]]", "..."]),
+           ("3   Exam", ["[[the key finding]]", "...", "%%Watch out:%% [[exam trap]]"]))
+    d.differential("4   Differential by [[system]]", LEGEND,
+                   [("[[Group]]", ["%%[[Emergent cause]]:%% [[clue]]"], "[[Other causes]]")])
+    d.tests("5   Tests", ["[[first test, and when to repeat it]]"],
+            ["CT head if [[...]], guided by {{Ottawa SAH Rule|https://...}}", "@@At our sites:@@ [[local protocol]]"])
+    d.management("6   Management of the can't-miss causes", [("[[Emergent cause]]", "[[first steps]]")],
+                 ["%%Watch out:%% [[trap]]", "@@At our sites:@@ [[pathway]]"])
+    d.disposition("7   Disposition by [[score or rule]]",
+                  [("[[Low risk]]", "[[what to do]]"), ("[[Moderate risk]]", "[[what to do]]"), ("[[High risk]]", "[[what to do]]")],
+                  ["%%Always admit:%% [[diagnoses]]"])
     return d
 
 
-def build(out, head, body):
-    E.set_fonts(head, body)   # rebuilds the style sheet for this font pair
-    V.STYLES = V.STYLES.replace('<w:sz w:val="52"/><w:szCs w:val="52"/>', '<w:sz w:val="46"/><w:szCs w:val="46"/>')  # 23 pt title
+def build(out, font):
+    D.set_font(font)   # one font for the whole page
     os.makedirs(out, exist_ok=True)
     headache().save(os.path.join(out, "Schulich EM Primer - 3.1 Headache.docx"))
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], "Roboto Slab", "Open Sans")
-    build(sys.argv[2], "Noto Serif", "Noto Sans")
+    build(sys.argv[1], "Open Sans")
+    build(sys.argv[2], "Noto Sans")
 ```
 
 Then:
-1. Add a line for it to `build_all.sh`, next to the `build_v13.py` line.
+1. Add a line for it to `build_all.sh`, next to the `build_v14.py` line.
 2. Rebuild.
 3. Check the preview is exactly one page:
 
@@ -132,4 +137,3 @@ Then:
 - Stick to characters that Noto has. Arrows and some other symbols switch to a different font in the previews.
 - Commit each docx together with its preview PDF.
 - `build_all.sh` uses a throwaway LibreOffice profile, so it works even while LibreOffice is open.
-- The v13 template's footer still says "page template v8", a leftover.

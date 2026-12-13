@@ -18,7 +18,8 @@ Earlier versions are kept here so you can see how the current template and index
 | `v10 dense` | 3 Dec | Ottawa-level information, organized more cleanly |
 | `v11 cant-miss` | 3 Dec | v10 with clinical fixes |
 | `v12 systems` | 4 Dec | Differential organized by system |
-| v13 | 4 Dec | **Current:** steps in encounter order, in `drafts/` |
+| `v13 encounter-order` | 4 Dec | Steps in encounter order. "Very stylish but extreme", hard to follow |
+| v14 | 13 Dec | **Current:** the same steps, calmer (one font, plain lines, a coloured box per step), in `drafts/` |
 
 ## index/
 
